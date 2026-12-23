@@ -1,0 +1,57 @@
+{
+  "name": "lich-viet-cham-cong-desktop",
+  "version": "1.0.0",
+  "description": "Ung dung Lich Viet va Cham Cong cho Windows (Khoi chay cung Windows va Khay he thong)",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-assets": "node prepare.cjs",
+    "start": "node prepare.cjs && electron .",
+    "build:win": "node prepare.cjs && electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "vn.lichviet.chamcong.desktop",
+    "productName": "Lich Viet Cham Cong",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "update-config.json",
+      "web-dist/**/*",
+      "assets/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://example.com/lich-viet-updates"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "Lich-Viet-Cham-Cong-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lich Viet Cham Cong"
+    },
+    "portable": {
+      "artifactName": "Lich-Viet-Cham-Cong-Portable.exe"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lịch Việt & Chấm Công",
+  "description": "Ứng dụng lịch âm dương Việt Nam, ngày hoàng đạo, hướng xuất hành, ghi chú công việc, tự động chấm công và xuất báo cáo Excel hàng tháng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

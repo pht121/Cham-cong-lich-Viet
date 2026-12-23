@@ -1,0 +1,38 @@
+name: Build Windows Installer (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install root dependencies and build web
+        run: |
+          npm install --legacy-peer-deps
+          npm run build
+
+      - name: Install desktop dependencies and build Windows exe
+        working-directory: desktop
+        run: |
+          npm install --legacy-peer-deps
+          npm run build:win
+
+      - name: Upload Windows .exe installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lich-Viet-Cham-Cong-Windows
+          path: |
+            desktop/release/*.exe
+            desktop/release/latest.yml
+            desktop/release/*.blockmap
